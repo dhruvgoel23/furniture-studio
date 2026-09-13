@@ -1,0 +1,50 @@
+require('dotenv').config();
+const express = require('express');
+const app = express();
+const cors = require('cors');
+const helmet = require('helmet');
+const mongoose = require('mongoose');
+const cookieParser = require('cookie-parser');
+const sanitizeObject = require('express-mongo-sanitize').sanitize;
+const rateLimit = require('express-rate-limit');
+const productRoutes = require('./routes/productRoutes');
+const authRoutes = require('./routes/authRoutes');
+const orderRoutes = require('./routes/orderRoutes');
+const errorHandler = require('./middleware/errorHandler');
+const wishlistRoutes = require('./routes/wishlistRoutes');
+
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log('MongoDB connected'))
+  .catch((err) => console.error(err));
+
+app.use(cors({
+  origin: true,
+  credentials: true
+}));
+
+app.use(helmet());
+app.use(express.json());
+app.use(cookieParser());
+
+app.use((req, res, next) => {
+  if (req.body) {
+    req.body = sanitizeObject(req.body);
+  }
+  next();
+});
+
+const generalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 200,
+  message: { message: 'Too many requests, please try again later' }
+});
+app.use('/api/', generalLimiter);
+app.use('/api/v1/products', productRoutes);
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/orders', orderRoutes);
+app.use('/api/v1/wishlist', wishlistRoutes);
+
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 5001;
+app.listen(PORT, () => console.log(`Server running: http://localhost:${PORT}`));
