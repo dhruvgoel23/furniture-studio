@@ -23,23 +23,23 @@ if (user) navigate(user.role === 'admin' ? '/admin' : '/account')
   return (
     <main className="auth-page">
       <div className="auth-card">
-        <p className="eyebrow">{mode === 'login' ? 'Welcome back' : 'Join Morrow'}</p>
+        <p className="eyebrow">{mode === 'login' ? 'Welcome back' : 'Join Furniture Studio'}</p>
         <h1>{mode === 'login' ? 'Come on in.' : 'Create your account.'}</h1>
         <form onSubmit={submit} autoComplete="off">
           {mode === 'register' && (
             <input
               value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" required
-              name="morrow_fullname" autoComplete="off"
+              name="furniture_studio_fullname" autoComplete="off"
             />
           )}
           <input
             value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" type="email" required
-            name="morrow_login_id" autoComplete="off"
+            name="furniture_studio_login_id" autoComplete="off"
             readOnly onFocus={(e) => e.target.removeAttribute('readonly')}
           />
           <input
             value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" type="password" required minLength={8}
-            name="morrow_login_secret" autoComplete="new-password"
+            name="furniture_studio_login_secret" autoComplete="new-password"
             readOnly onFocus={(e) => e.target.removeAttribute('readonly')}
           />
           {mode === 'register' && <small>At least 8 characters, with an uppercase letter, lowercase letter, and a number.</small>}

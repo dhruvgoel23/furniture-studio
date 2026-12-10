@@ -1,4 +1,4 @@
-# Morrow — Considered Furniture E-Commerce
+# Furniture Studio — Considered Furniture E-Commerce
 
 A full-stack furniture e-commerce application built as a MERN-stack capstone project. Customers can browse a product catalogue, get AI-style styling suggestions, manage a cart and wishlist, and check out with a simulated payment flow. Admins get a dashboard to manage products, track orders, and monitor stock and revenue in real time.
 
@@ -20,7 +20,7 @@ State management uses React's built-in Context API (Auth, Cart, Data/Products) r
 ## Project Structure
 
 ```
-morrow/
+furniture-studio/
 ├── frontend/
 │   ├── src/
 │   │   ├── main.jsx              # App entry point

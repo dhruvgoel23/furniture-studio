@@ -29,7 +29,7 @@ export function Product() {
     <main className="product-page">
       <div className="product-detail-image"><img src={product.image} alt={product.name} /></div>
       <div className="product-detail-copy">
-        <p className="eyebrow">{product.category} · {product.tag || 'Morrow collection'}</p>
+        <p className="eyebrow">{product.category} · {product.tag || 'Furniture Studio collection'}</p>
         <h1>{product.name}</h1>
         <div className="rating"><Star size={14} fill="currentColor" /> {product.rating} <span>· 36 reviews</span></div>
         <p className="detail-price">${product.price.toLocaleString()}</p>

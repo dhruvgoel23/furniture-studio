@@ -1,4 +1,4 @@
-# Morrow Frontend
+# Furniture Studio Frontend
 
 ## Run it
 ```

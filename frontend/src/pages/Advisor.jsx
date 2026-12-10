@@ -13,7 +13,7 @@ export function Advisor() {
     <main className="advisor-page">
       <div className="advisor-intro">
         <Bot size={28} />
-        <p className="eyebrow">Morrow AI advisor</p>
+        <p className="eyebrow">Furniture Studio AI advisor</p>
         <h1>A room that feels<br /><em>like you.</em></h1>
         <p>Tell us a little about the mood you want to create.</p>
         <div className="mood-options">

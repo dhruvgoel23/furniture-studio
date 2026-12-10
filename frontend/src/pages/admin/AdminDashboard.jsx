@@ -56,7 +56,7 @@ export function AdminDashboard() {
   return (
     <main className="admin-page">
       <aside className="admin-nav">
-        <div className="brand">morrow<span>.</span></div>
+        <div className="brand">furniture studio<span>.</span></div>
         <p className="eyebrow">Studio admin</p>
         {['Overview', 'Products', 'Orders'].map((x) => (
           <button className={tab === x ? 'selected' : ''} onClick={() => setTab(x)} key={x}>{x}</button>

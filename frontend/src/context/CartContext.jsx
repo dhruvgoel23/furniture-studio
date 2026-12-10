@@ -7,14 +7,14 @@ export const useCart = () => useContext(CartContext)
 
 export function CartProvider({ children }) {
   const { user } = useAuth()
-  const cartKey = user ? `morrow-cart-${user.id || user._id}` : 'morrow-cart-guest'
+  const cartKey = user ? `furniture-studio-cart-${user.id || user._id}` : 'furniture-studio-cart-guest'
 
   const [cart, setCart] = useState(() => JSON.parse(localStorage.getItem(cartKey) || '[]'))
   const [wishlist, setWishlist] = useState([])
 
  useEffect(() => {
   if (user) {
-    const guestCart = JSON.parse(localStorage.getItem('morrow-cart-guest') || '[]')
+    const guestCart = JSON.parse(localStorage.getItem('furniture-studio-cart-guest') || '[]')
     const userCart = JSON.parse(localStorage.getItem(cartKey) || '[]')
 
     if (guestCart.length) {
@@ -29,7 +29,7 @@ export function CartProvider({ children }) {
         }
       })
       localStorage.setItem(cartKey, JSON.stringify(merged))
-      localStorage.removeItem('morrow-cart-guest')
+      localStorage.removeItem('furniture-studio-cart-guest')
       setCart(merged)
     } else {
       setCart(userCart)

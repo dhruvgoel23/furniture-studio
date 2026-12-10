@@ -25,7 +25,7 @@ export function Header() {
     <header className="site-header">
       <div className="promo">Free delivery on orders over $500 <span>·</span> Designed for living well</div>
       <div className="nav-wrap">
-        <Link to="/" className="brand">morrow<span>.</span></Link>
+        <Link to="/" className="brand">furniture studio<span>.</span></Link>
         <nav className={open ? 'nav-links open' : 'nav-links'}>
           <NavLink to="/shop" onClick={() => setOpen(false)}>Shop</NavLink>
           <NavLink to="/shop?category=Seating" onClick={() => setOpen(false)}>Seating</NavLink>

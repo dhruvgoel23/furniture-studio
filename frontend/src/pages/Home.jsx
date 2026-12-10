@@ -15,7 +15,7 @@ export function Home() {
           <Link className="button dark" to="/shop">Explore the collection <ArrowRight size={16} /></Link>
         </div>
         <div className="hero-image">
-          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=90" alt="Warm modern living room with Morrow furniture" />
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=90" alt="Warm modern living room with Furniture Studio furniture" />
           <span className="image-note">A softer way to live <ArrowRight size={14} /></span>
         </div>
       </section>
@@ -34,7 +34,7 @@ export function Home() {
         <div className="product-grid">{products.slice(0, 4).map((p) => <ProductCard key={p.id} product={p} />)}</div>
       </section>
       <section className="split-feature">
-        <div><img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=1000&q=85" alt="Morrow materials and home detail" /></div>
+        <div><img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=1000&q=85" alt="Furniture Studio materials and home detail" /></div>
         <div className="feature-copy">
           <Leaf size={22} />
           <p className="eyebrow">Material matters</p>

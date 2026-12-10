@@ -15,7 +15,7 @@ export function Account() {
   return (
     <main className="page narrow">
       <div className="account-head">
-        <div><p className="eyebrow">Your Morrow</p><h1>Hello, <em>{user?.name?.split(' ')[0]}.</em></h1></div>
+        <div><p className="eyebrow">Your Furniture Studio</p><h1>Hello, <em>{user?.name?.split(' ')[0]}.</em></h1></div>
         <button className="underlink" onClick={logout}>Sign out <ArrowRight size={15} /></button>
       </div>
       <div className="account-grid">
